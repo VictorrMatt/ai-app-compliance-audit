@@ -3,6 +3,18 @@
 Guia de auditoria técnica e documental para os 10 requisitos de privacidade.
 Referência principal: **LGPD — Lei nº 13.709/2018** e normativas da **ANPD**.
 
+> [!NOTE]
+> **Agentes de tratamento de pequeno porte (Resolução CD/ANPD nº 2/2022).**
+> Microempresas, empresas de pequeno porte, startups e pessoas naturais/entes
+> despersonalizados que tratam dados com fins econômicos podem: (a) não indicar
+> encarregado, **desde que** disponibilizem canal de comunicação com titulares e
+> com a ANPD; e (b) ter **prazo em dobro** para atender titulares e para comunicar
+> incidentes. Esses benefícios **não se aplicam** a quem realiza tratamento de
+> alto risco (critérios dos arts. 3º e 4º da Resolução — ex.: larga escala ou
+> impacto significativo **combinados** com tecnologia emergente/inovadora,
+> decisões automatizadas, dados sensíveis ou de crianças/idosos). Apps de IA
+> podem cair nessa exceção: registre a premissa adotada no Passo 0.
+
 ---
 
 ## 11. Política de Privacidade
@@ -10,11 +22,11 @@ Referência principal: **LGPD — Lei nº 13.709/2018** e normativas da **ANPD**
 - **Base legal/técnica:** LGPD Art. 6º, VI (Transparência) e Art. 9º
 - **O que inspecionar no código/UI:**
   - Rota e página dedicada acessível sem login (ex.: `/privacidade`, `/politica-de-privacidade`, `/privacy`) linkada no rodapé, cadastro e checkout.
-  - Conteúdo mínimo: identificação do controlador (nome/razão social e CNPJ/CPF), tipos de dados coletados, finalidades, bases legais, compartilhamento com terceiros/operadores (incluindo provedores de IA), transferência internacional, direitos do titular, canal do Encarregado/DPO e data da última atualização.
+  - Conteúdo mínimo: identificação do controlador (nome/razão social e CNPJ/CPF), tipos de dados coletados, finalidades, bases legais, compartilhamento com terceiros/operadores (incluindo provedores de IA), transferência internacional, direitos do titular, identidade e contato do Encarregado (LGPD Art. 41 e Res. CD/ANPD nº 18/2024) **ou**, para agente de pequeno porte dispensado, o canal de comunicação equivalente, e data da última atualização.
   - **Sinal de alerta em apps feitos com IA:** texto genérico em inglês copiado de template americano (mencionando apenas CCPA/Delaware sem LGPD), `[SEU EMAIL AQUI]`, `[NOME DA EMPRESA]` ou Lorem Ipsum.
 - **Critérios:**
   - `PASS`: Página publicada no app, acessível nos pontos de coleta e contendo todos os elementos obrigatórios da LGPD em português claro e sem placeholders.
-  - `PARTIAL`: Página existe, mas está incompleta (sem DPO, sem menção a IA/operadores ou link ausente no fluxo de cadastro).
+  - `PARTIAL`: Página existe, mas está incompleta (sem encarregado nem canal equivalente, sem menção a IA/operadores ou link ausente no fluxo de cadastro).
   - `FAIL`: Inexistente, link quebrado (404), texto placeholder/Lorem Ipsum ou incompatível com os dados reais coletados pelo sistema.
 - **Severidade padrão (se FAIL):** `P1`
 
@@ -26,7 +38,7 @@ Referência principal: **LGPD — Lei nº 13.709/2018** e normativas da **ANPD**
 - **O que inspecionar no código/UI:**
   - Mapear quais dados pessoais e dados sensíveis (saúde, biometria, opinião política, religião, etc.) o schema e os formulários coletam.
   - Verificar se há mapeamento/documentação (ROPA / Política de Privacidade) atribuindo base legal válida a cada operação (execução de contrato, consentimento, obrigação legal, legítimo interesse).
-  - Se houver indício de público menor de idade ou dado sensível (ex.: app de saúde/psicologia/educação), checar se há fluxo específico (consentimento destacado / parental).
+  - Se houver indício de público menor de idade ou dado sensível (ex.: app de saúde/psicologia/educação), checar se há fluxo específico (consentimento destacado / parental). Obrigações do ECA Digital para menores são avaliadas no item `43`.
 - **Critérios:**
   - `PASS`: Dados coletados têm base legal clara e compatível documentada (inclusive para dados sensíveis/IA).
   - `PARTIAL`: Política cita bases legais genericamente, mas não cobre novos fluxos (ex.: envio de dados a API de IA ou analytics) ou coleta sensível sem distinção.
@@ -102,7 +114,7 @@ Referência principal: **LGPD — Lei nº 13.709/2018** e normativas da **ANPD**
 - **Base legal/técnica:** LGPD Art. 18º (confirmação, acesso, correção, anonimização/bloqueio/eliminação, portabilidade, informação sobre compartilhamento e revogação)
 - **O que inspecionar no código/UI:**
   - Funcionalidades na conta do usuário: edição de dados cadastrais (correção), visualização/exportação de dados em formato legível como JSON/CSV (acesso/portabilidade).
-  - Canal claro e funcional (ex.: e-mail do DPO/Encarregado ou formulário específico de Privacidade) publicado na Política de Privacidade para atendimento de requisições (prazo legal simplificado imediato ou 15 dias para declaração completa, Art. 19º).
+  - Canal claro e funcional (ex.: e-mail do Encarregado ou formulário específico de Privacidade) publicado na Política de Privacidade para atendimento de requisições (Art. 19º: formato simplificado imediatamente, ou declaração completa em até 15 dias; **prazo em dobro** para agente de pequeno porte fora das hipóteses de alto risco).
 - **Critérios:**
   - `PASS`: Usuário consegue corrigir/exportar dados ou acionar canal dedicado de privacidade visível e documentado, com fluxo operacional definido.
   - `PARTIAL`: Há edição de perfil e e-mail genérico de suporte, mas sem exportação/portabilidade nem canal/procedimento claro para requisições LGPD.
@@ -113,15 +125,15 @@ Referência principal: **LGPD — Lei nº 13.709/2018** e normativas da **ANPD**
 
 ## 18. Exclusão de Dados
 - **Tipo de verificação:** `Técnico`
-- **Base legal/técnica:** LGPD Art. 18º, VI e Art. 16º
+- **Base legal/técnica:** LGPD Art. 18º, IV e VI e Art. 16º; **App Store (Apple) e Google Play** exigem exclusão de conta iniciável dentro do próprio app quando o app permite criar conta
 - **O que inspecionar no código/UI:**
-  - Botão/fluxo acessível na conta ("Excluir minha conta e dados") com confirmação segura (reautenticação ou confirmação explícita).
+  - Fluxo acessível para o titular pedir a exclusão: autoatendimento na conta ("Excluir minha conta e dados", com reautenticação ou confirmação explícita) **ou** canal de privacidade funcional com procedimento definido. A LGPD não exige botão; as lojas de apps exigem o fluxo dentro do app mobile.
   - Backend executa exclusão real (`DELETE` em cascata) ou anonimização irreversível cobrindo **todos os repositórios do usuário**: tabelas relacionais, arquivos em Storage (S3/Supabase Storage/Firebase Storage), **índices vetoriais/embeddings e histórico de chats de IA**, e descarte/revogação em integrações externas (Stripe customer/Auth provider).
   - **Sinal de alerta:** botão no frontend que apenas faz logout ou marca `deletedAt = now()` mantendo todo o PII ativo indefinidamente sem rotina de expurgo nem justificativa legal.
 - **Critérios:**
   - `PASS`: Fluxo completo UI -> API -> banco/storage/vetores/auth executando exclusão ou anonimização irreversível (preservando apenas o mínimo exigido por lei, se aplicável).
   - `PARTIAL`: Exclui usuário da tabela principal, mas deixa órfãos arquivos em storage, histórico de prompts/embeddings ou registro no provedor de auth.
-  - `FAIL`: Não há opção de exclusão de conta/dados ou o endpoint apenas simula/desativa visualmente sem apagar ou anonimizar os dados.
+  - `FAIL`: Nenhum meio (nem autoatendimento, nem canal com procedimento) para solicitar exclusão; endpoint que apenas simula/desativa visualmente sem apagar ou anonimizar; ou app mobile com criação de conta sem exclusão iniciável no app.
   - `N/A`: Aplicação 100% anônima e sem persistência de dados pessoais (ex.: stateless client-side).
 - **Severidade padrão (se FAIL):** `P1` (`P0` se botão promete exclusão imediata e não faz nada)
 

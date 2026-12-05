@@ -5,6 +5,15 @@ relações de consumo, propriedade intelectual e transparência de IA.
 Referência principal: **CDC — Lei nº 8.078/1990**, **Decreto do E-commerce nº
 7.962/2013**, **LGPD Art. 20º** e **Lei de Direitos Autorais / Software**.
 
+> [!NOTE]
+> **Aplicabilidade do CDC (Passo 0).** Os itens 21–28 pressupõem relação de
+> consumo (usuário final pessoa física ou destinatário final vulnerável). Em
+> produto **exclusivamente B2B**, o CDC tem aplicação limitada: avalie caso a
+> caso, reduza a severidade ou marque `N/A` **com justificativa**, e lembre que
+> Termos, preços claros e identificação do fornecedor continuam sendo boas
+> práticas contratuais. Na dúvida (ex.: plano individual vendido a
+> profissionais autônomos), trate como B2C.
+
 ---
 
 ## 21. Termos de Uso
@@ -56,14 +65,14 @@ Referência principal: **CDC — Lei nº 8.078/1990**, **Decreto do E-commerce n
 
 ## 24. Cancelamento de Assinaturas
 - **Tipo de verificação:** `Técnico`
-- **Base legal/técnica:** CDC + Decreto 7.962/2013 Art. 5º (o fornecedor deve disponibilizar meios eficazes e imediatos de cancelamento pelo mesmo canal da contratação)
+- **Base legal/técnica:** CDC Arts. 6º, IV, 39º e 51º, IV (práticas e cláusulas abusivas que dificultam a rescisão) e boa-fé objetiva. **Não confundir** com o Decreto 7.962/2013 Art. 5º, que trata do **direito de arrependimento** (item 25) — ele garante que o arrependimento possa ser exercido pela mesma ferramenta usada na contratação, e serve como parâmetro de boa prática para o cancelamento, mas não é a regra geral de cancelamento de assinaturas.
 - **O que inspecionar no código/UI:**
   - Fluxo de autoatendimento na conta do usuário (ex.: botão "Cancelar assinatura" ou acesso direto ao Stripe Billing Portal / rota de cancelamento) sem exigir ligação telefônica, abertura de chamado obrigatório ou múltiplos obstáculos (*dark patterns*).
   - Backend atualiza status da assinatura no gateway (`cancel_at_period_end` ou imediato) e sincroniza webhook de cancelamento corretamente, informando ao usuário até quando o acesso permanece ativo.
 - **Critérios:**
   - `PASS`: Cancelamento autoatendido claro dentro do app, com confirmação imediata e sincronização correta com gateway/webhook.
   - `PARTIAL`: Botão/portal existe, mas o webhook de atualização de status no app ou feedback de data de término está incompleto.
-  - `FAIL`: Contratação online sem opção online de cancelamento (obriga mandar WhatsApp/e-mail manual ou esconde o cancelamento), ou botão quebrado.
+  - `FAIL`: Contratação online sem opção online de cancelamento (obriga mandar WhatsApp/e-mail manual, ligar ou passar por retenção obrigatória), cancelamento escondido, ou botão quebrado.
   - `N/A`: Sem assinaturas recorrentes (ex.: app gratuito ou apenas compra avulsa única — verificar item 25).
 - **Severidade padrão (se FAIL):** `P0`
 
@@ -73,7 +82,8 @@ Referência principal: **CDC — Lei nº 8.078/1990**, **Decreto do E-commerce n
 - **Tipo de verificação:** `Híbrido (Código + Evidência)`
 - **Base legal/técnica:** CDC Art. 49º (**Direito de Arrependimento de 7 dias** em contratações fora do estabelecimento comercial / online, com devolução integral imediata)
 - **O que inspecionar no código/UI:**
-  - Política de Reembolso explícita (em `/reembolso` ou seção dedicada dos Termos/Pricing) respeitando o mínimo legal de **7 dias corridos** para compras online no Brasil.
+  - Política de Reembolso explícita (em `/reembolso` ou seção dedicada dos Termos/Pricing) respeitando o mínimo legal de **7 dias** contados da contratação ou do recebimento, para compras online por consumidor no Brasil (Decreto 7.962/2013 Art. 5º: informar de forma clara os meios para exercer o arrependimento, inclusive pela mesma ferramenta da contratação).
+  - **Compras dentro de app mobile (App Store / Google Play):** o reembolso passa pelas regras da loja, mas o fornecedor continua responsável perante o consumidor brasileiro — a política deve explicar o caminho.
   - Canal claro ou fluxo no app para solicitar reembolso; se houver webhooks de `charge.refunded` / estorno, verificar se o sistema revoga créditos/acesso corretamente sem quebrar a conta.
   - **Sinal de alerta em apps feitos com IA:** cláusula "Não oferecemos reembolso em nenhuma hipótese / No refunds" em serviço B2C brasileiro (nula perante o Art. 49º do CDC).
 - **Critérios:**
@@ -153,7 +163,7 @@ Referência principal: **CDC — Lei nº 8.078/1990**, **Decreto do E-commerce n
 
 ## 30. Transparência sobre IA
 - **Tipo de verificação:** `Técnico`
-- **Base legal/técnica:** CDC Art. 6º, III (informação adequada), LGPD Art. 20º (revisão de decisões automatizadas) e boas práticas de governança de IA
+- **Base legal/técnica:** CDC Art. 6º, III (informação adequada), LGPD Art. 20º (revisão de decisões automatizadas) e boas práticas de governança de IA. **Em tramitação:** o PL 2338/2023 (Marco Legal da IA) foi aprovado no Senado e está na Câmara dos Deputados — verifique o status atual antes de citá-lo como obrigação. Se houver usuários na União Europeia, o EU AI Act tem obrigações próprias de transparência (fora do escopo desta skill; apenas sinalize).
 - **O que inspecionar no código/UI:**
   - **Identificação clara:** O usuário é informado de forma explícita na UI quando está conversando com um agente/bot de IA ou consumindo conteúdo/análise gerada por IA (não simular atendimento humano quando é bot).
   - **Aviso de limitações:** Em saídas de IA, aviso visível de que a IA pode cometer erros/alucinações e necessita validação humana.
